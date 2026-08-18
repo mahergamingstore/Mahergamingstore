@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALTAI GAMES TZ — Admin Dashboard</title>
+<style>
+:root{--bg:#07040f;--panel:#110b1d;--panel2:#171026;--gold:#f7c84b;--purple:#9655ff;--text:#f8f5ff;--muted:#a99fb7;--line:rgba(255,255,255,.09);--red:#ff5577;--green:#59e3a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#2b1650 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{position:sticky;top:0;height:100vh;background:rgba(10,6,18,.88);border-right:1px solid var(--line);padding:22px}.brand{font-weight:900;font-size:17px;margin-bottom:25px}.brand b{color:var(--gold)}.brand span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--purple));color:#10081d;margin-right:8px;font-size:12px}.nav button{width:100%;text-align:left;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;margin:2px 0}.nav button.active,.nav button:hover{background:rgba(139,77,255,.14);color:white}.main{padding:28px 4vw}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.top h1{margin:0;font-size:29px}.badge{padding:8px 11px;border-radius:20px;background:rgba(89,227,165,.1);color:var(--green);font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:rgba(255,255,255,.045);border:1px solid var(--line);padding:19px;border-radius:18px}.stat small{color:var(--muted)}.stat b{display:block;font-size:29px;margin-top:7px}.panel{display:none;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:19px;padding:20px;margin-top:20px}.panel.active{display:block}.panel h2{margin-top:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}button,.btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:white;padding:10px 13px;border-radius:10px;cursor:pointer}.btn.primary{background:linear-gradient(100deg,var(--gold),#ffdf78);color:#160d04;border:0;font-weight:800}.btn.danger{color:#ff91a5;border-color:rgba(255,85,119,.25)}table{width:100%;border-collapse:collapse}th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}th{color:var(--gold)}input,select,textarea{width:100%;background:#0a0711;color:white;border:1px solid var(--line);padding:11px;border-radius:10px;outline:none}textarea{min-height:90px}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.form label{font-size:11px;color:var(--muted);display:grid;gap:6px}.empty{text-align:center;color:var(--muted);padding:35px}.pill{padding:5px 8px;border-radius:10px;background:rgba(247,200,75,.1);color:var(--gold)}.mobile{display:none}.notice{color:var(--muted);font-size:12px;line-height:1.6}.login{max-width:420px;margin:12vh auto;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:22px}.login h1{margin-top:0}.login .form{grid-template-columns:1fr}.hidden{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:fixed;z-index:20;left:-260px;width:250px;transition:.25s}.side.open{left:0}.mobile{display:block}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.main{padding:18px 4vw}}@media(max-width:500px){.cards{grid-template-columns:1fr}.top{gap:10px;align-items:flex-start}.top h1{font-size:23px}table{display:block;overflow:auto}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+ <h1>🔐 ALTAI GAMES <span style="color:#f7c84b">TZ</span></h1>
+ <p class="notice">Admin login: maher / 2008. Production login itawekwa server-side kwa usalama zaidi.</p>
+ <div class="form"><label>Username<input id="loginUser" value="maher"></label><label>Password<input id="loginPass" type="password" placeholder="admin"></label><button class="btn primary" onclick="login()">Ingia Dashboard</button></div>
+</div>
+<div id="app" class="layout hidden">
+<aside class="side" id="side">
+ <div class="brand"><span>AG</span> ALTAI <b>GAMES TZ</b></div>
+ <div class="nav">
+  <button class="active" data-page="overview">📊 Overview</button>
+  <button data-page="games">🎮 Games</button>
+  <button data-page="payments">💳 Payments</button>
+  <button data-page="codes">🔐 Access Codes</button>
+  <button data-page="ads">📢 Matangazo</button>
+  <button data-page="trending">🔥 Trending</button>
+  <button data-page="contacts">📱 Contacts</button>
+  <button data-page="settings">⚙️ Settings</button>
+  <button data-page="social">🌐 Mitandao</button>
+ </div>
+</aside>
+<main class="main">
+ <div class="top"><div><button class="mobile" onclick="side.classList.toggle('open')">☰</button><h1 id="title">Overview</h1></div><span class="badge">● Dashboard Online</span></div>
+
+<section id="overview" class="panel active">
+ <div class="cards">
+  <div class="stat"><small>Website Visits</small><b id="visits">0</b></div><div class="stat"><small>Games</small><b id="gamesCount">0</b></div><div class="stat"><small>Downloads</small><b id="downloads">0</b></div><div class="stat"><small>Payments</small><b id="paymentsCount">0</b></div>
+ </div>
+ <div class="panel active" style="margin-top:15px"><h2>Quick actions</h2><div class="toolbar"><button class="btn primary" onclick="page('games');newGame()">+ Weka Game</button><button onclick="page('codes');newCode()">+ Tengeneza Code</button><button onclick="page('ads');newAd()">+ Weka Tangazo</button><button onclick="page('contacts')">📱 Weka Namba</button></div><p class="notice">Hizi statistics ni za demo/localStorage kwenye V2. Tukiunganisha PHP + MySQL zitakuwa za website halisi.</p></div>
+</section>
+
+<section id="games" class="panel"><div class="toolbar"><button class="btn primary" onclick="newGame()">+ Weka Game Mpya</button><button onclick="exportData()">Export Data</button></div><div id="gameTable"></div></section>
+
+<section id="payments" class="panel"><h2>Muamala / Payment submissions</h2><p class="notice">Hapa utaona jina la mlipaji, namba, game na receipt. Katika V2 receipt itahifadhiwa kwenye server na itaonekana hapa kutoka device yoyote.</p><div id="paymentTable"></div></section>
+
+<section id="codes" class="panel"><div class="toolbar"><button class="btn primary" onclick="newCode()">+ Weka Buy Code</button></div><div id="codeTable"></div></section>
+
+<section id="ads" class="panel"><div class="toolbar"><button class="btn primary" onclick="newAd()">+ Weka Tangazo</button></div><div id="adTable"></div></section>
+
+<section id="contacts" class="panel"><h2>Namba & Social Media</h2><div class="form">
+<label>WhatsApp phone<input id="helpPhone"></label><label>Support phone<input id="helpPhone2"></label>
+<label>Payment receiver name<input id="receiverName"></label><label>Payment receiver phone<input id="receiverPhone"></label>
+<label>Payment network<input id="network"></label><label>WhatsApp link<input id="whatsapp"></label>
+<label>WhatsApp Group link<input id="whatsappGroup"></label><label>TikTok link<input id="tiktok"></label>
+<div class="full"><button class="btn primary" onclick="saveContacts()">💾 Hifadhi Contacts</button></div>
+</div></section>
+
+
+<section id="trending" class="panel"><h2>🔥 Trending Games</h2><p class="notice">Chagua hadi games 6 zitakazoonekana kwenye slideshow ya Home.</p><div id="trendTable"></div></section>
+<section id="social" class="panel"><h2>🌐 Mitandao ya Kijamii</h2><div class="form">
+<label>WhatsApp number<input id="socialWhatsappPhone"></label>
+<label>WhatsApp direct link<input id="socialWhatsapp"></label>
+<label>WhatsApp Group link<input id="socialGroup"></label>
+<label>TikTok link<input id="socialTikTok"></label>
+<div class="full"><button class="btn primary" onclick="saveSocial()">Hifadhi Mitandao</button></div></div></section>
+
+<section id="settings" class="panel"><h2>Store Settings</h2><div class="form">
+<label>Store name<input id="storeName" value="ALTAI GAMES TZ"></label><label>Currency<input id="currency" value="TZS"></label>
+<label class="full">Announcement<textarea id="announcement" placeholder="Ujumbe wa home/dashboard..."></textarea></label>
+<div class="full"><button class="btn primary" onclick="saveSettings()">Hifadhi Settings</button> <button onclick="resetDemo()">Reset Demo Data</button></div></div></section>
+</main></div>
+
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:99;padding:20px;overflow:auto"><div style="max-width:650px;margin:7vh auto;background:#110b1d;border:1px solid var(--line);border-radius:20px;padding:22px"><button style="float:right" onclick="closeM()">×</button><div id="modalBody"></div></div></div>
+
+<script>
+const K={settings:"ag_admin_settings",games:"ag_admin_games",ads:"ag_admin_ads",codes:"ag_admin_codes",stats:"ag_admin_stats",trending:"ag_admin_trending"};
+const baseGames=[
+{id:1,name:"Street Legends",cat:"action",price:5000,size:"1.8 GB",platform:"android",cover:"",download:"",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:2,name:"Shadow Ops",cat:"fps",price:7000,size:"2.4 GB",platform:"android",cover:"",download:"",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:3,name:"Speed Horizon",cat:"racing",price:0,size:"1.2 GB",platform:"android",cover:"",download:"",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:4,name:"Survival Island",cat:"adventure",price:4500,size:"1.6 GB",platform:"android",cover:"",download:"",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:5,name:"Ultimate Football",cat:"sports",price:8000,size:"3.1 GB",platform:"pc",cover:"",download:"",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:6,name:"City Driver",cat:"simulator",price:3500,size:"1.9 GB",platform:"both",cover:"",download:"",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"}];
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}function write(k,v){localStorage.setItem(k,JSON.stringify(v))}
+if(!localStorage.getItem(K.games))write(K.games,baseGames);if(!localStorage.getItem(K.ads))write(K.ads,[]);if(!localStorage.getItem(K.codes))write(K.codes,[]); if(!localStorage.getItem(K.trending))write(K.trending,[1,2,3,4,5,6]);
+if(!localStorage.getItem(K.stats))write(K.stats,{visits:0,downloads:0,payments:0});
+if(!localStorage.getItem(K.settings))write(K.settings,{helpPhone:"+255 XXX XXX XXX",helpPhone2:"+255 XXX XXX XXX",receiverName:"ALTAI GAMES TZ",receiverPhone:"+255 XXX XXX XXX",network:"Vodacom TZ",whatsapp:"#",whatsappGroup:"#",tiktok:"#",storeName:"ALTAI GAMES TZ",currency:"TZS"});
+function login(){if(document.getElementById("loginUser").value==="maher"&&document.getElementById("loginPass").value==="2008"){document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");renderAll()}else alert("Login: maher / 2008")}
+function page(p){document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById(p).classList.add("active");document.getElementById("title").textContent=p[0].toUpperCase()+p.slice(1);side.classList.remove("open")}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>page(b.dataset.page));
+function renderAll(){renderStats();renderGames();renderCodes();renderAds();renderPayments();loadContacts();loadSettings();renderTrending();loadSocial()}
+function renderStats(){let s=read(K.stats,{visits:0,downloads:0,payments:0});visits.textContent=s.visits||0;downloads.textContent=s.downloads||0;paymentsCount.textContent=s.payments||0;gamesCount.textContent=read(K.games,[]).length}
+function renderGames(){let g=read(K.games,[]);gameTable.innerHTML=g.length?`<table><tr><th>Game</th><th>Category</th><th>Platform</th><th>Price</th><th>Size</th><th>Emulator</th><th>Actions</th></tr>${g.map(x=>`<tr><td><b>${x.name}</b></td><td><span class="pill">${x.cat}</span></td><td>${(x.platform||"android")==="both"?"PC & Android":(x.platform||"android").toUpperCase()}</td><td>${x.price?x.price.toLocaleString():"BURE"}</td><td>${x.size||"-"}</td><td>${x.needsEmulator?"✅ Ndiyo":"— Hapana"}</td><td><button onclick="editGame(${x.id})">Edit</button> <button class="btn danger" onclick="delGame(${x.id})">Delete</button></td></tr>`).join("")}</table>`:`<div class="empty">Hakuna game.</div>`}
+function newGame(x={}){openForm("Weka Game Mpya",x,{name:"",cat:"action",price:0,size:"",platform:"android",cover:"",download:"",needsEmulator:false,emulatorImage:"",emulatorLink:""})}
+function editGame(id){let x=read(K.games,[]).find(g=>g.id===id);openForm("Edit Game",x)}
+let _gCoverData="",_gEmuImgData="";
+function openForm(title,x,defaults){
+x={...(defaults||{}),...(x||{})};
+_gCoverData=x.cover||"";_gEmuImgData=x.emulatorImage||"";
+const trendIds=read(K.trending,[]),isTrend=trendIds.includes(x.id);
+modalBody.innerHTML=`<h2>${title}</h2><div class="form">
+<label>Jina la Game<input id="fName" value="${esc(x.name)}"></label>
+<label>Category<select id="fCat">${["action","adventure","fps","simulator","sports","racing"].map(c=>`<option ${x.cat===c?"selected":""}>${c}</option>`).join("")}</select></label>
+<label>Bei TZS<input id="fPrice" type="number" value="${x.price||0}"></label>
+<label>Size<input id="fSize" value="${esc(x.size||"")}"></label>
+<label>Platform (PC/Android)<select id="fPlatform"><option value="android" ${(!x.platform||x.platform==="android")?"selected":""}>Android</option><option value="pc" ${x.platform==="pc"?"selected":""}>PC</option><option value="both" ${x.platform==="both"?"selected":""}>PC & Android</option></select></label>
+<label class="full">Cover Image — chagua picha kutoka kwenye simu/kompyuta<input id="fCoverFile" type="file" accept="image/*" onchange="readFileToVar(this,'cover')"><img id="fCoverPreview" src="${esc(x.cover||"")}" style="max-width:130px;border-radius:10px;margin-top:8px;${x.cover?"":"display:none"}"></label>
+<label class="full">Download URL (link ya kupakua game)<input id="fDownload" value="${esc(x.download||"")}"></label>
+<label class="full" style="flex-direction:row;display:flex;align-items:center;gap:8px"><input type="checkbox" id="fNeedsEmu" style="width:auto" ${x.needsEmulator?"checked":""} onchange="toggleEmuFields()"> Game hii inahitaji Emulator?</label>
+<div id="emuFields" class="full" style="display:${x.needsEmulator?"contents":"none"}">
+<label class="full">Picha ya Emulator — chagua picha<input id="fEmuFile" type="file" accept="image/*" onchange="readFileToVar(this,'emu')"><img id="fEmuPreview" src="${esc(x.emulatorImage||"")}" style="max-width:130px;border-radius:10px;margin-top:8px;${x.emulatorImage?"":"display:none"}"></label>
+<label class="full">Link ya kupakua Emulator<input id="fEmuLink" value="${esc(x.emulatorLink||"")}"></label>
+</div>
+<label class="full" style="flex-direction:row;display:flex;align-items:center;gap:8px"><input type="checkbox" id="fTrending" style="width:auto" ${isTrend?"checked":""}> Weka picha ya game hii kwenye Trending (Home slideshow)</label>
+<label>Game status<select id="fStatus"><option value="published" ${x.status==="published"||!x.status?"selected":""}>Published</option><option value="draft" ${x.status==="draft"?"selected":""}>Draft</option></select></label>
+<div class="full"><button class="btn primary" onclick="saveGame(${x.id||0})">Hifadhi Game</button></div>
+</div>`;modal.classList.remove("hidden")}
+function toggleEmuFields(){document.getElementById("emuFields").style.display=document.getElementById("fNeedsEmu").checked?"contents":"none"}
+function readFileToVar(input,which){const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{if(which==="cover"){_gCoverData=reader.result;const p=document.getElementById("fCoverPreview");if(p){p.src=reader.result;p.style.display="block"}}else{_gEmuImgData=reader.result;const p=document.getElementById("fEmuPreview");if(p){p.src=reader.result;p.style.display="block"}}};reader.readAsDataURL(file)}
+function saveGame(id){let a=read(K.games,[]),obj={id:id||Date.now(),name:fName.value.trim(),cat:fCat.value,price:Number(fPrice.value)||0,size:fSize.value.trim(),platform:fPlatform.value,cover:_gCoverData||"",download:fDownload.value.trim(),needsEmulator:fNeedsEmu.checked,emulatorImage:fNeedsEmu.checked?(_gEmuImgData||""):"",emulatorLink:fNeedsEmu.checked?fEmuLink.value.trim():"",status:fStatus.value};if(!obj.name)return alert("Weka jina");let i=a.findIndex(g=>g.id===id);if(i>=0)a[i]=obj;else a.push(obj);write(K.games,a);let trend=read(K.trending,[]),wantTrend=document.getElementById("fTrending").checked;if(wantTrend&&!trend.includes(obj.id)){if(trend.length>=6)alert("Trending inaruhusu max games 6. Ondoa moja kwanza kwenye ukurasa wa Trending.");else trend.push(obj.id)}else if(!wantTrend){trend=trend.filter(x=>x!==obj.id)}write(K.trending,trend);closeM();renderAll()}
+function delGame(id){if(confirm("Delete game?")){write(K.games,read(K.games,[]).filter(g=>g.id!==id));write(K.trending,read(K.trending,[]).filter(x=>x!==id));renderAll()}}
+function renderCodes(){let a=read(K.codes,[]);codeTable.innerHTML=a.length?`<table><tr><th>Code</th><th>Game ID</th><th>Status</th><th>Actions</th></tr>${a.map((x,i)=>`<tr><td><b>${x.code}</b></td><td>${x.gameId||"All"}</td><td>${x.used?"USED":"ACTIVE"}</td><td><button onclick="copyCode('${x.code}')">Copy</button> <button class="btn danger" onclick="delCode(${i})">Delete</button></td></tr>`).join("")}</table>`:`<div class="empty">Hakuna access code.</div>`}
+function newCode(){modalBody.innerHTML=`<h2>Weka Buy Code</h2><div class="form"><label>Code<input id="cCode" placeholder="AG-XXXX-XXXX"></label><label>Game ID (optional)<input id="cGame" placeholder="Mfano 5"></label><div class="full"><button class="btn primary" onclick="saveCode()">Hifadhi Code</button></div></div>`;modal.classList.remove("hidden")}
+function saveCode(){let a=read(K.codes,[]);let c=cCode.value.trim();if(!c)return alert("Weka code");a.push({code:c,gameId:cGame.value.trim()||null,used:false});write(K.codes,a);closeM();renderCodes()}
+function delCode(i){let a=read(K.codes,[]);a.splice(i,1);write(K.codes,a);renderCodes()}function copyCode(c){navigator.clipboard?.writeText(c);alert("Copied: "+c)}
+function renderAds(){let a=read(K.ads,[]);adTable.innerHTML=a.length?`<table><tr><th>Title</th><th>Link</th><th>Actions</th></tr>${a.map((x,i)=>`<tr><td>${x.title}</td><td>${x.link}</td><td><button onclick="editAd(${i})">Edit</button> <button class="btn danger" onclick="delAd(${i})">Delete</button></td></tr>`).join("")}</table>`:`<div class="empty">Hakuna matangazo.</div>`}
+function newAd(){openAdForm({title:"",desc:"",image:"",link:""})}function editAd(i){openAdForm(read(K.ads,[])[i],i)}
+let _adImageData="";
+function openAdForm(x,i=-1){_adImageData=x.image||"";modalBody.innerHTML=`<h2>${i>=0?"Edit":"Weka"} Tangazo</h2><div class="form"><label>Title<input id="aTitle" value="${esc(x.title)}"></label><label>Link<input id="aLink" value="${esc(x.link)}"></label><label class="full">Picha ya Tangazo — chagua picha<input id="aImageFile" type="file" accept="image/*" onchange="readAdFile(this)"><img id="aImgPreview" src="${esc(x.image||"")}" style="max-width:130px;border-radius:10px;margin-top:8px;${x.image?"":"display:none"}"></label><label class="full">Maelezo<textarea id="aDesc">${esc(x.desc)}</textarea></label><div class="full"><button class="btn primary" onclick="saveAd(${i})">Hifadhi Tangazo</button></div></div>`;modal.classList.remove("hidden")}
+function readAdFile(input){const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{_adImageData=reader.result;const p=document.getElementById("aImgPreview");if(p){p.src=reader.result;p.style.display="block"}};reader.readAsDataURL(file)}
+function saveAd(i){let a=read(K.ads,[]),x={title:aTitle.value,link:aLink.value,image:_adImageData||"",desc:aDesc.value};if(i>=0)a[i]=x;else a.push(x);write(K.ads,a);closeM();renderAds()}function delAd(i){let a=read(K.ads,[]);a.splice(i,1);write(K.ads,a);renderAds()}
+function renderPayments(){let p=read("ag_pending_payment",null);paymentTable.innerHTML=p?`<table><tr><th>Game</th><th>Mlipaji</th><th>Phone</th><th>Receipt</th></tr><tr><td>${p.gameId}</td><td>${p.name}</td><td>${p.phone}</td><td>${p.receipt}</td></tr></table>`:`<div class="empty">Hakuna payment iliyowasilishwa kwenye browser hii.</div>`}
+
+function renderTrending(){let ids=read(K.trending,[1,2,3,4,5,6]),gamesA=read(K.games,[]);trendTable.innerHTML=gamesA.length?`<div class="form">${gamesA.map(g=>`<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" style="width:auto" ${ids.includes(g.id)?"checked":""} onchange="toggleTrend(${g.id},this.checked)"> ${g.name}</label>`).join("")}</div><p class="notice">Selected: ${ids.length}/6</p>`:`<div class="empty">Ongeza games kwanza.</div>`}
+function toggleTrend(id,on){let a=read(K.trending,[]);if(on){if(a.length>=6){alert("Trending slideshow inahitaji maximum 6 games.");renderTrending();return}if(!a.includes(id))a.push(id)}else a=a.filter(x=>x!==id);write(K.trending,a);renderTrending()}
+function loadSocial(){let s=read(K.settings,{});socialWhatsappPhone.value=s.socialWhatsappPhone||s.helpPhone||"";socialWhatsapp.value=s.whatsapp||"";socialGroup.value=s.whatsappGroup||"";socialTikTok.value=s.tiktok||""}
+function saveSocial(){let s=read(K.settings,{});s.socialWhatsappPhone=socialWhatsappPhone.value;s.whatsapp=socialWhatsapp.value;s.whatsappGroup=socialGroup.value;s.tiktok=socialTikTok.value;write(K.settings,s);alert("Mitandao imehifadhiwa")}
+
+function loadContacts(){let s=read(K.settings,{});["helpPhone","helpPhone2","receiverName","receiverPhone","network","whatsapp","whatsappGroup","tiktok"].forEach(k=>document.getElementById(k).value=s[k]||"")}
+function saveContacts(){let s=read(K.settings,{});["helpPhone","helpPhone2","receiverName","receiverPhone","network","whatsapp","whatsappGroup","tiktok"].forEach(k=>s[k]=document.getElementById(k).value);write(K.settings,s);alert("Contacts zimehifadhiwa")}
+function loadSettings(){let s=read(K.settings,{});storeName.value=s.storeName||"ALTAI GAMES TZ";currency.value=s.currency||"TZS";announcement.value=s.announcement||""}
+function saveSettings(){let s=read(K.settings,{});s.storeName=storeName.value;s.currency=currency.value;s.announcement=announcement.value;write(K.settings,s);alert("Settings zimehifadhiwa")}
+function exportData(){let data={settings:read(K.settings,{}),games:read(K.games,[]),ads:read(K.ads,[]),codes:read(K.codes,[]),stats:read(K.stats,{})};let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="altai-games-backup.json";a.click()}
+function resetDemo(){if(confirm("Reset demo data?")){Object.values(K).forEach(k=>localStorage.removeItem(k));location.reload()}}
+function esc(v){return String(v||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function closeM(){modal.classList.add("hidden")}
+</script>
+</body></html>

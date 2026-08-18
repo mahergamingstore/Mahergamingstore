@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0614">
+  <title>ALTAI GAMES TZ — Game Store</title>
+  <style>
+:root{--bg:#07040f;--panel:#100b1d;--panel2:#171026;--gold:#f7c84b;--gold2:#ffdf7a;--purple:#8b4dff;--purple2:#b57aff;--text:#f8f5ff;--muted:#aaa1bb;--line:rgba(255,255,255,.09);--radius:22px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}.bg-orb{position:fixed;filter:blur(70px);border-radius:50%;opacity:.22;pointer-events:none;z-index:-2}.orb-a{width:330px;height:330px;background:#7d38ff;top:5%;left:-100px;animation:float 11s ease-in-out infinite}.orb-b{width:300px;height:300px;background:#e0a900;right:-100px;top:48%;animation:float 13s ease-in-out infinite reverse}.bg-grid{position:fixed;inset:0;z-index:-3;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}@keyframes float{50%{transform:translate(40px,30px) scale(1.12)}}a{color:inherit;text-decoration:none}.topbar{height:76px;position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:28px;padding:0 5vw;background:rgba(7,4,15,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;white-space:nowrap}.brand b{color:var(--gold)}.brand small{color:var(--purple2);font-size:10px;margin-left:2px}.brand-mark{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--purple));color:#10081d;font-size:13px;font-weight:950;box-shadow:0 0 25px rgba(139,77,255,.25)}nav{display:flex;gap:6px;flex:1;justify-content:center}nav a{padding:10px 14px;color:var(--muted);font-size:14px;border-radius:12px}nav a:hover,nav a.active{color:white;background:rgba(255,255,255,.07)}.top-actions{display:flex;gap:8px;margin-left:auto}.icon-btn,.profile-btn,.mobile-menu{border:1px solid var(--line);background:rgba(255,255,255,.045);color:white;border-radius:12px;padding:10px 13px}.profile-btn span{color:var(--gold)}.mobile-menu{display:none}.section{width:min(1180px,90vw);margin:0 auto;padding:72px 0}.hero{min-height:650px;display:grid;grid-template-columns:1.02fr .98fr;gap:55px;align-items:center;padding-top:60px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:850}.hero h1{font-size:clamp(43px,6vw,76px);line-height:.98;margin:17px 0 22px;letter-spacing:-3px}.hero h1 span{background:linear-gradient(90deg,var(--gold),var(--purple2));-webkit-background-clip:text;color:transparent}.hero p{max-width:600px;color:var(--muted);font-size:16px;line-height:1.75}.hero-actions{display:flex;gap:12px;margin:28px 0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;font-weight:800;font-size:14px}.btn.primary{background:linear-gradient(100deg,var(--gold),#ffdf78);color:#160d04;box-shadow:0 10px 35px rgba(247,200,75,.18)}.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.04)}.hero-stats{display:flex;gap:38px}.hero-stats b{font-size:20px}.hero-stats small{display:block;color:var(--muted);margin-top:4px}.hero-slider{position:relative}.slide-stage{height:455px;border-radius:30px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.13);box-shadow:0 30px 80px rgba(0,0,0,.45);touch-action:pan-y}.slide{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .55s,transform .8s}.slide.active{opacity:1;transform:scale(1)}.slide img{width:100%;height:100%;object-fit:cover}.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,2,8,.92),transparent 60%)}.slide-label{position:absolute;left:25px;bottom:23px;z-index:2}.slide-label span{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:1.5px}.slide-label b{display:block;font-size:28px;margin-top:6px}.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;border:1px solid var(--line);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);color:#fff;width:42px;height:42px;border-radius:50%;font-size:28px}.prev{left:14px}.next{right:14px}.dots{text-align:center;margin-top:13px}.dot{width:7px;height:7px;border:0;border-radius:20px;background:#544c60;margin:4px;display:inline-block;padding:0}.dot.active{width:24px;background:var(--gold)}.swipe-note{text-align:center;color:#777080;font-size:11px}.section.compact{padding-top:15px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section h2{font-size:31px;margin:6px 0 0;letter-spacing:-1px}.categories{display:flex;gap:10px;overflow:auto;padding-bottom:6px}.cat{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#d7d0df;padding:12px 15px;border-radius:14px}.cat i{font-style:normal;margin-right:6px}.cat.active,.cat:hover{background:linear-gradient(135deg,rgba(247,200,75,.16),rgba(139,77,255,.14));border-color:rgba(247,200,75,.35);color:white}.filters{display:flex;gap:7px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 13px;border-radius:11px}.filter.active{color:var(--gold);border-color:rgba(247,200,75,.4);background:rgba(247,200,75,.08)}.game-row{display:flex;gap:16px;overflow-x:auto;scrollbar-width:thin;padding:5px 2px 15px;scroll-snap-type:x mandatory}.game-card{min-width:215px;width:215px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;padding:8px;scroll-snap-align:start;transition:.25s}.game-card:hover{transform:translateY(-5px);border-color:rgba(247,200,75,.35)}.cover{height:275px;border-radius:13px;overflow:hidden;position:relative}.cover img{width:100%;height:100%;object-fit:cover}.heart{position:absolute;right:8px;top:8px;width:35px;height:35px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.45);color:white;border-radius:50%}.heart.saved{color:#ff6e9d}.game-info{padding:9px 5px 4px}.game-info h3{font-size:15px;margin:2px 0 7px}.meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}.price{color:var(--gold);font-weight:850}.price.free{color:#6ee7b7}.game-actions{display:flex;gap:6px;margin-top:10px}.mini-btn{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#eee;border-radius:10px;padding:9px 5px;font-size:11px;font-weight:750}.mini-btn.buy{background:linear-gradient(100deg,var(--gold),#ffd967);color:#160d04;border:0}.feature-banner{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:30px}.feature-banner p{color:var(--muted);max-width:760px}.library-panel{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:220px}.library-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:14px}.lib-tab{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:10px}.lib-tab.active{background:rgba(139,77,255,.13);color:white}.library-empty{padding:50px 20px;text-align:center;color:var(--muted)}.code-form{display:flex;gap:10px;max-width:650px;margin:25px auto}.code-form input,.payment-form input,.payment-form textarea{flex:1;background:#0a0711;border:1px solid var(--line);color:white;padding:13px;border-radius:12px;outline:none}.code-msg{text-align:center;margin-top:10px;color:var(--gold)}.library-count{color:var(--muted);font-size:12px}.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ad-card{display:grid;grid-template-columns:180px 1fr;gap:18px;padding:13px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px}.ad-visual{min-height:150px;border-radius:12px;display:grid;place-items:center;font-weight:950;font-size:34px;background:radial-gradient(circle at 70% 25%,#a874ff,transparent 28%),linear-gradient(135deg,#2b123f,#0c0814)}.ad-two{background:radial-gradient(circle at 25% 20%,#ffe083,transparent 25%),linear-gradient(135deg,#3a2810,#0c0814)}.ad-card small{color:var(--gold)}.ad-card p{color:var(--muted);font-size:13px;line-height:1.6}.ad-link{font-size:12px;color:var(--purple2)}.help-card,.social-card{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:28px;border:1px solid rgba(247,200,75,.2);background:linear-gradient(120deg,rgba(247,200,75,.08),rgba(139,77,255,.08));border-radius:22px}.help-card p,.social-card p{color:var(--muted)}.help-numbers{display:flex;gap:12px}.help-numbers div{padding:15px 18px;border:1px solid var(--line);background:rgba(0,0,0,.18);border-radius:14px}.help-numbers small{display:block;color:var(--muted);font-size:10px}.help-numbers b{display:block;margin-top:4px}.social-links{display:flex;gap:9px;flex-wrap:wrap}.social{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.04)}.social span{color:var(--gold);margin-left:10px}footer{border-top:1px solid var(--line);padding:28px 5vw;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(8px);z-index:100;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#100b19;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 30px 100px #000}.modal h2{margin-top:0}.close{float:right;border:0;background:transparent;color:#aaa;font-size:25px}.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.payment-box{padding:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px}.payment-box small{display:block;color:var(--muted);font-size:10px}.payment-box b{display:block;margin-top:4px}.payment-form{display:grid;gap:10px;margin-top:15px}.payment-form textarea{min-height:85px;resize:vertical}.file-box{border:1px dashed rgba(255,255,255,.2);padding:14px;border-radius:12px;color:var(--muted);font-size:12px}.notice{font-size:12px;color:var(--muted);line-height:1.6}.account-box{display:grid;gap:10px}.account-box input{background:#0a0711;border:1px solid var(--line);color:white;padding:12px;border-radius:11px}.account-box button{border:0}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#f7c84b;color:#140d03;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:850;z-index:200;transition:.3s}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:850px){.topbar{padding:0 4vw}.hero{grid-template-columns:1fr;min-height:auto}.hero-slider{order:-1}.slide-stage{height:350px}.hero h1{font-size:49px}.ad-grid{grid-template-columns:1fr}.help-card,.social-card,.feature-banner{flex-direction:column;align-items:flex-start}.help-numbers{width:100%;flex-wrap:wrap}.section{padding:55px 0}.section-head{align-items:flex-start;flex-direction:column}.filters{width:100%}.filter{flex:1}.payment-grid{grid-template-columns:1fr}}@media(max-width:520px){.topbar{gap:8px}.profile-btn{font-size:0}.profile-btn span{font-size:12px}.hero-actions{flex-direction:column}.hero-stats{gap:20px}.slide-stage{height:310px}.game-card{min-width:190px;width:190px}.cover{height:245px}.ad-card{grid-template-columns:1fr}.ad-visual{min-height:110px}footer{flex-direction:column;gap:15px;align-items:flex-start}.code-form{flex-direction:column}}
+
+.bottom-nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;width:min(720px,94vw);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px;background:rgba(12,7,21,.88);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px);border-radius:20px;box-shadow:0 18px 55px rgba(0,0,0,.45)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 3px;border-radius:13px;color:#aaa1bb;font-size:17px}
+.bottom-nav a small{font-size:9px;font-weight:750}.bottom-nav a:hover,.bottom-nav a.active{background:rgba(247,200,75,.1);color:#f7c84b}.bottom-nav .nav-main{background:linear-gradient(135deg,#f7c84b,#a45cff);color:#160d04}
+body{padding-bottom:90px}.topbar{justify-content:space-between}.topbar .brand{margin-right:auto}
+@media(max-width:520px){.bottom-nav{bottom:8px;width:97vw;border-radius:17px}.bottom-nav a{padding:7px 1px}.bottom-nav a small{font-size:8px}.bottom-nav a span{font-size:16px}.topbar{height:66px}.section{padding-top:45px}}
+
+/* V2 PAGE NAVIGATION — only one page visible at a time so bottom-nav buttons never overlap other content */
+.page{display:none}
+.page.active{display:block}
+.plat-badge{display:inline-block;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.08);color:var(--muted);font-size:10px;white-space:nowrap}
+.emu-badge{display:inline-block;padding:2px 7px;border-radius:7px;background:rgba(139,77,255,.2);color:var(--purple2);font-size:10px;white-space:nowrap}
+.emu-box{margin-top:12px;padding:12px;border:1px dashed rgba(255,255,255,.2);border-radius:12px}
+.emu-box img{width:100%;border-radius:10px;margin-bottom:8px;max-height:160px;object-fit:cover}
+.row-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
+.row-head h3{margin:0;font-size:19px}
+.row-head small{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div><div class="bg-grid"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">AG</span><span>ALTAI <b>GAMES</b><small>TZ</small></span></a>
+    <div class="top-actions">
+      <button class="icon-btn" id="searchBtn">🔍</button>
+      <button class="profile-btn" id="accountBtn"><span>👤</span> Akaunti</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page active" id="page-home">
+    <section id="home" class="hero section">
+      <div class="hero-copy">
+        <div class="eyebrow">⚡ PREMIUM MOBILE GAME STORE</div>
+        <h1>Gundua <span>game kali</span><br>za simu yako.</h1>
+        <p>Chagua game za kulipia au bure, hifadhi unazopenda kwenye Library, na pata access code baada ya malipo kuthibitishwa.</p>
+        <div class="hero-actions">
+          <a href="#games" class="btn primary">🎮 Angalia Games</a>
+          <a href="#library" class="btn ghost">♡ Library</a>
+        </div>
+        <div class="hero-stats"><div><b id="heroGameCount">100+</b><small>Games</small></div><div><b>6</b><small>Categories</small></div><div><b>24/7</b><small>Support</small></div></div>
+      </div>
+      <div class="hero-slider">
+        <div class="slide-stage" id="heroSlider"></div>
+        <div class="dots" id="dots"></div>
+        <p class="swipe-note">← Swipe / drag →</p>
+      </div>
+    </section>
+
+    <section class="section feature-banner">
+      <div><span class="eyebrow">FAST & SIMPLE</span><h2>Nunua → Thibitisha → Pata Code → Download</h2><p>Malipo yanaonekana kwenye mfumo wa duka. Baada ya muamala kuthibitishwa, access code huwekwa kwenye akaunti yako.</p></div>
+      <a href="#help" class="btn primary">Jinsi ya kulipia</a>
+    </section>
+    </div>
+
+    <div class="page" id="page-help">
+    <section id="help" class="section help-section">
+      <div class="help-card">
+        <div><span class="eyebrow">SUPPORT</span><h2>Unahitaji msaada?</h2><p>Namba za WhatsApp na maelekezo vitawekwa hapa kupitia Admin Dashboard.</p></div>
+        <div class="help-numbers"><div><small>WhatsApp</small><b id="helpPhone">+255 XXX XXX XXX</b></div><div><small>Support</small><b id="helpPhone2">+255 XXX XXX XXX</b></div></div>
+      </div>
+    </section>
+    </div>
+
+    <div class="page" id="page-games">
+    <section class="section compact">
+      <div class="section-head"><div><span class="eyebrow">BROWSE</span><h2>Chagua category</h2></div></div>
+      <div class="categories">
+        <button class="cat active" data-category="all"><i>✦</i> Zote</button>
+        <button class="cat" data-category="action"><i>⚔</i> Action</button>
+        <button class="cat" data-category="adventure"><i>🗺</i> Adventure</button>
+        <button class="cat" data-category="fps"><i>⌁</i> FPS Shooter</button>
+        <button class="cat" data-category="simulator"><i>◉</i> Simulator</button>
+        <button class="cat" data-category="sports"><i>⚽</i> Sports</button>
+        <button class="cat" data-category="racing"><i>🏎</i> Race/Car</button>
+      </div>
+    </section>
+
+    <section id="games" class="section" style="padding-top:0">
+      <div class="section-head">
+        <div><span class="eyebrow">GAME STORE</span><h2>Games Zote (Mchanganyiko)</h2></div>
+      </div>
+      <div class="game-row" id="gridAll"></div>
+
+      <div class="row-head"><h3>💰 Games za Kulipia</h3><small>Paid games</small></div>
+      <div class="game-row" id="gridPaid"></div>
+
+      <div class="row-head"><h3>🎁 Games Bure</h3><small>Free games</small></div>
+      <div class="game-row" id="gridFree"></div>
+    </section>
+    </div>
+
+    <div class="page" id="page-library">
+    <section id="library" class="section">
+      <div class="section-head"><div><span class="eyebrow">YOUR SPACE</span><h2>Library yako</h2></div><span class="library-count" id="libraryCount">0 saved</span></div>
+      <div class="library-panel">
+        <div class="library-tabs"><button class="lib-tab active" data-lib="favorites">♡ Favorites</button><button class="lib-tab" data-lib="archive">▣ Archive</button><button class="lib-tab" data-lib="codes">⌘ Buy Code Access</button></div>
+        <div id="libraryContent"></div>
+      </div>
+    </section>
+    </div>
+
+    <div class="page" id="page-ads">
+    <section id="ads" class="section">
+      <div class="section-head"><div><span class="eyebrow">AD SPACE</span><h2>Matangazo</h2></div></div>
+      <div class="ad-grid" id="adGrid">
+        <article class="ad-card"><div class="ad-visual ad-one"><span>AD</span></div><div><small>Sponsored</small><h3>Tangaza hapa</h3><p>Sehemu ya picha + maelezo ya tangazo.</p><a href="#" class="ad-link">Link ya tangazo ↗</a></div></article>
+        <article class="ad-card"><div class="ad-visual ad-two"><span>AD</span></div><div><small>Sponsored</small><h3>Promote your brand</h3><p>Screen ya pili kwa mtu au kampuni.</p><a href="#" class="ad-link">Link ya tangazo ↗</a></div></article>
+      </div>
+    </section>
+    </div>
+
+    <div class="page" id="page-social">
+    <section id="social" class="section social-section">
+      <div class="social-card">
+        <div><span class="eyebrow">FOLLOW US</span><h2>Mitandao ya kijamii</h2><p>Links hizi zitasimamiwa na Admin Dashboard.</p></div>
+        <div class="social-links" id="socialLinks"><a href="#" class="social">WhatsApp <span>↗</span></a><a href="#" class="social">WhatsApp Group <span>↗</span></a><a href="#" class="social">TikTok <span>↗</span></a></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#home" data-nav="home"><span>⌂</span><small>Home</small></a>
+  <a href="#help" data-nav="help"><span>?</span><small>Help</small></a>
+  <a href="#games" data-nav="games" class="nav-main"><span>🎮</span><small>Duka</small></a>
+  <a href="#library" data-nav="library"><span>♡</span><small>Library</small></a>
+  <a href="#ads" data-nav="ads"><span>▣</span><small>Matangazo</small></a>
+  <a href="#social" data-nav="social"><span>◉</span><small>Mitandao</small></a>
+</nav>
+
+<footer><div class="brand"><span class="brand-mark">AG</span><span>ALTAI <b>GAMES</b><small>TZ</small></span></div><p>© 2026 ALTAI GAMES TZ · Built for mobile gamers.</p></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script>
+/* ===== ALTAI GAMES TZ — Admin data bridge ===== */
+window.AG_ADMIN_KEYS = {
+  settings:"ag_admin_settings",
+  games:"ag_admin_games",
+  ads:"ag_admin_ads",
+  stats:"ag_admin_stats",
+  codes:"ag_admin_codes",
+  trending:"ag_admin_trending"
+};
+function agRead(k, fallback){try{const v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?fallback:v}catch(e){return fallback}}
+function agWrite(k,v){localStorage.setItem(k,JSON.stringify(v))}
+if(!localStorage.getItem(AG_ADMIN_KEYS.settings)) agWrite(AG_ADMIN_KEYS.settings,{
+  helpPhone:"+255 XXX XXX XXX",helpPhone2:"+255 XXX XXX XXX",
+  whatsapp:"#",whatsappGroup:"#",tiktok:"#",
+  receiverName:"ALTAI GAMES TZ",receiverPhone:"+255 XXX XXX XXX",network:"Vodacom TZ"
+});
+if(!localStorage.getItem(AG_ADMIN_KEYS.games)) agWrite(AG_ADMIN_KEYS.games,[]);
+if(!localStorage.getItem(AG_ADMIN_KEYS.ads)) agWrite(AG_ADMIN_KEYS.ads,[]);
+if(!localStorage.getItem(AG_ADMIN_KEYS.codes)) agWrite(AG_ADMIN_KEYS.codes,[]);
+if(!localStorage.getItem(AG_ADMIN_KEYS.trending)) agWrite(AG_ADMIN_KEYS.trending,[]);
+if(!localStorage.getItem(AG_ADMIN_KEYS.stats)) agWrite(AG_ADMIN_KEYS.stats,{visits:0,downloads:0,payments:0});
+let agStats=agRead(AG_ADMIN_KEYS.stats,{visits:0,downloads:0,payments:0});
+agStats.visits=(agStats.visits||0)+1;agWrite(AG_ADMIN_KEYS.stats,agStats);
+
+const defaultGames=[
+{id:1,name:"Street Legends",cat:"action",price:5000,cover:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmI3MDMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTE4OWEiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iIzVhMTg5YSIvPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE0MCIgcj0iMTkwIiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI2NTAiIHI9IjI0MCIgZmlsbD0idXJsKCNyKSIgb3BhY2l0eT0iLjUiLz4KICAgIDxwYXRoIGQ9Ik0wIDYyMCBRMTgwIDUwMCAzMzAgNjUwIFQ2MDAgNTQwIFY4MDAgSDBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KICAgIDx0ZXh0IHg9IjQyIiB5PSI5MiIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjUiPkdBTUU8L3RleHQ+CiAgICA8dGV4dCB4PSI0MiIgeT0iNjg1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ0Ij5TVFJFRVQgTEVHRU5EUzwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0IiB5PSI3MjciIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ij5NT0JJTEUgRURJVElPTjwvdGV4dD4KICAgIDwvc3ZnPg==",rating:"4.8",size:"1.8 GB",platform:"android",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:2,name:"Shadow Ops",cat:"fps",price:7000,cover:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTA1MWEiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iIzA5MDUxYSIvPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE0MCIgcj0iMTkwIiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI2NTAiIHI9IjI0MCIgZmlsbD0idXJsKCNyKSIgb3BhY2l0eT0iLjUiLz4KICAgIDxwYXRoIGQ9Ik0wIDYyMCBRMTgwIDUwMCAzMzAgNjUwIFQ2MDAgNTQwIFY4MDAgSDBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KICAgIDx0ZXh0IHg9IjQyIiB5PSI5MiIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjUiPkdBTUU8L3RleHQ+CiAgICA8dGV4dCB4PSI0MiIgeT0iNjg1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ0Ij5TSEFET1cgT1BTPC90ZXh0PgogICAgPHRleHQgeD0iNDQiIHk9IjcyNyIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii43IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiPk1PQklMRSBFRElUSU9OPC90ZXh0PgogICAgPC9zdmc+",rating:"4.9",size:"2.4 GB",platform:"android",needsEmulator:true,emulatorImage:"",emulatorLink:"https://example.com/emulator",status:"published"},
+{id:3,name:"Speed Horizon",cat:"racing",price:0,cover:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwNmI2ZDQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTE4MjciLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iIzExMTgyNyIvPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE0MCIgcj0iMTkwIiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI2NTAiIHI9IjI0MCIgZmlsbD0idXJsKCNyKSIgb3BhY2l0eT0iLjUiLz4KICAgIDxwYXRoIGQ9Ik0wIDYyMCBRMTgwIDUwMCAzMzAgNjUwIFQ2MDAgNTQwIFY4MDAgSDBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KICAgIDx0ZXh0IHg9IjQyIiB5PSI5MiIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjUiPkdBTUU8L3RleHQ+CiAgICA8dGV4dCB4PSI0MiIgeT0iNjg1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ0Ij5TUEVFRCBIT1JJWk9OPC90ZXh0PgogICAgPHRleHQgeD0iNDQiIHk9IjcyNyIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii43IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiPk1PQklMRSBFRElUSU9OPC90ZXh0PgogICAgPC9zdmc+",rating:"4.7",size:"1.2 GB",platform:"both",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:4,name:"Survival Island",cat:"adventure",price:4500,cover:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMyMmM1NWUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjEzMjAiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iIzBiMTMyMCIvPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE0MCIgcj0iMTkwIiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI2NTAiIHI9IjI0MCIgZmlsbD0idXJsKCNyKSIgb3BhY2l0eT0iLjUiLz4KICAgIDxwYXRoIGQ9Ik0wIDYyMCBRMTgwIDUwMCAzMzAgNjUwIFQ2MDAgNTQwIFY4MDAgSDBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KICAgIDx0ZXh0IHg9IjQyIiB5PSI5MiIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjUiPkdBTUU8L3RleHQ+CiAgICA8dGV4dCB4PSI0MiIgeT0iNjg1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ0Ij5TVVJWSVZBTCBJU0xBTkQ8L3RleHQ+CiAgICA8dGV4dCB4PSI0NCIgeT0iNzI3IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjciIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCI+TU9CSUxFIEVESVRJT048L3RleHQ+CiAgICA8L3N2Zz4=",rating:"4.6",size:"1.6 GB",platform:"android",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:5,name:"Ultimate Football",cat:"sports",price:8000,cover:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmNTllMGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzI1NTQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MjU1NCIvPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE0MCIgcj0iMTkwIiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI2NTAiIHI9IjI0MCIgZmlsbD0idXJsKCNyKSIgb3BhY2l0eT0iLjUiLz4KICAgIDxwYXRoIGQ9Ik0wIDYyMCBRMTgwIDUwMCAzMzAgNjUwIFQ2MDAgNTQwIFY4MDAgSDBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KICAgIDx0ZXh0IHg9IjQyIiB5PSI5MiIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjUiPkdBTUU8L3RleHQ+CiAgICA8dGV4dCB4PSI0MiIgeT0iNjg1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ0Ij5VTFRJTUFURSBGT09UQkFMTDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0IiB5PSI3MjciIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ij5NT0JJTEUgRURJVElPTjwvdGV4dD4KICAgIDwvc3ZnPg==",rating:"4.9",size:"3.1 GB",platform:"pc",needsEmulator:true,emulatorImage:"",emulatorLink:"https://example.com/emulator",status:"published"},
+{id:6,name:"City Driver",cat:"simulator",price:3500,cover:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZjQ0NDQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTE4MjciLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iIzExMTgyNyIvPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE0MCIgcj0iMTkwIiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI2NTAiIHI9IjI0MCIgZmlsbD0idXJsKCNyKSIgb3BhY2l0eT0iLjUiLz4KICAgIDxwYXRoIGQ9Ik0wIDYyMCBRMTgwIDUwMCAzMzAgNjUwIFQ2MDAgNTQwIFY4MDAgSDBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KICAgIDx0ZXh0IHg9IjQyIiB5PSI5MiIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjUiPkdBTUU8L3RleHQ+CiAgICA8dGV4dCB4PSI0MiIgeT0iNjg1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ0Ij5DSVRZIERSSVZFUjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0IiB5PSI3MjciIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ij5NT0JJTEUgRURJVElPTjwvdGV4dD4KICAgIDwvc3ZnPg==",rating:"4.5",size:"1.9 GB",platform:"both",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:7,name:"Warzone Mobile",cat:"fps",price:6000,cover:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM2MzY2ZjEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTE4MjciLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iIzExMTgyNyIvPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE0MCIgcj0iMTkwIiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI2NTAiIHI9IjI0MCIgZmlsbD0idXJsKCNyKSIgb3BhY2l0eT0iLjUiLz4KICAgIDxwYXRoIGQ9Ik0wIDYyMCBRMTgwIDUwMCAzMzAgNjUwIFQ2MDAgNTQwIFY4MDAgSDBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KICAgIDx0ZXh0IHg9IjQyIiB5PSI5MiIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjUiPkdBTUU8L3RleHQ+CiAgICA8dGV4dCB4PSI0MiIgeT0iNjg1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ0Ij5XQVJaT05FIE1PQklMRTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0IiB5PSI3MjciIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ij5NT0JJTEUgRURJVElPTjwvdGV4dD4KICAgIDwvc3ZnPg==",rating:"4.8",size:"2.8 GB",platform:"android",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"},
+{id:8,name:"Mountain Quest",cat:"adventure",price:0,cover:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNGI4YTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTFiNGIiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iIzFlMWI0YiIvPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz4KICAgIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE0MCIgcj0iMTkwIiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI2NTAiIHI9IjI0MCIgZmlsbD0idXJsKCNyKSIgb3BhY2l0eT0iLjUiLz4KICAgIDxwYXRoIGQ9Ik0wIDYyMCBRMTgwIDUwMCAzMzAgNjUwIFQ2MDAgNTQwIFY4MDAgSDBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMzUiLz4KICAgIDx0ZXh0IHg9IjQyIiB5PSI5MiIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjUiPkdBTUU8L3RleHQ+CiAgICA8dGV4dCB4PSI0MiIgeT0iNjg1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQ0Ij5NT1VOVEFJTiBRVUVTVDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ0IiB5PSI3MjciIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ij5NT0JJTEUgRURJVElPTjwvdGV4dD4KICAgIDwvc3ZnPg==",rating:"4.4",size:"950 MB",platform:"android",needsEmulator:false,emulatorImage:"",emulatorLink:"",status:"published"}
+];
+/* Prefer games added by the Admin Dashboard; fall back to demo games when none exist yet */
+function loadAdminGames(){
+  const raw = agRead(AG_ADMIN_KEYS.games, []);
+  if(!raw || !raw.length) return null;
+  const fallbackCover = defaultGames[0].cover;
+  const list = raw.filter(g=>!g.status || g.status==="published").map(g=>({
+    id:g.id, name:g.name, cat:g.cat||"action", price:g.price||0,
+    cover:g.cover||fallbackCover, size:g.size||"-", rating:g.rating||"4.5",
+    platform:g.platform||"android",
+    needsEmulator:!!g.needsEmulator,
+    emulatorImage:g.emulatorImage||"",
+    emulatorLink:g.emulatorLink||"",
+    download:g.download||""
+  }));
+  return list.length ? list : null;
+}
+const adminGames = loadAdminGames();
+const games = adminGames || defaultGames;
+
+let favorites=JSON.parse(localStorage.getItem("ag_favorites")||"[]");
+let archive=JSON.parse(localStorage.getItem("ag_archive")||"[]");
+let currentCategory="all";
+const gridAll=document.getElementById("gridAll"), gridPaid=document.getElementById("gridPaid"), gridFree=document.getElementById("gridFree"),
+      libContent=document.getElementById("libraryContent"), modalBackdrop=document.getElementById("modalBackdrop"), modal=document.getElementById("modal");
+
+function money(v){return v===0?"BURE":`TZS ${v.toLocaleString()}`}
+function platformLabel(p){return p==="pc"?"💻 PC":p==="both"?"💻📱 PC & Android":"📱 Android"}
+function cardHTML(g){
+  return `<article class="game-card"><div class="cover"><img src="${g.cover}" alt="${g.name}"><button class="heart ${favorites.includes(g.id)?"saved":""}" onclick="toggleFav(${g.id})">${favorites.includes(g.id)?"♥":"♡"}</button></div><div class="game-info"><h3>${g.name}</h3><div class="meta"><span>★ ${g.rating||"4.5"} · ${g.size||"-"}</span><span class="price ${g.price===0?"free":""}">${money(g.price)}</span></div><div class="meta" style="margin-top:6px"><span class="plat-badge">${platformLabel(g.platform)}</span>${g.needsEmulator?'<span class="emu-badge">Inahitaji Emulator</span>':''}</div><div class="game-actions"><button class="mini-btn" onclick="saveArchive(${g.id})">▣ Save</button><button class="mini-btn ${g.price?"buy":""}" onclick="openGame(${g.id})">${g.price?"BUY":"OPEN"}</button></div></div></article>`;
+}
+function renderGames(){
+ const byCat = g => currentCategory==="all"||g.cat===currentCategory;
+ const all = games.filter(byCat);
+ const paid = games.filter(g=>byCat(g)&&g.price>0);
+ const free = games.filter(g=>byCat(g)&&g.price===0);
+ gridAll.innerHTML = all.map(cardHTML).join("") || `<div class="library-empty">Hakuna game kwenye category hii.</div>`;
+ gridPaid.innerHTML = paid.map(cardHTML).join("") || `<div class="library-empty">Hakuna game ya kulipia kwenye category hii.</div>`;
+ gridFree.innerHTML = free.map(cardHTML).join("") || `<div class="library-empty">Hakuna game ya bure kwenye category hii.</div>`;
+ const heroCount=document.getElementById("heroGameCount"); if(heroCount) heroCount.textContent = games.length+"+";
+}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("ag_favorites",JSON.stringify(favorites));renderGames();renderLibrary();toast(favorites.includes(id)?"Imeongezwa Favorites":"Imeondolewa Favorites")}
+function saveArchive(id){if(!archive.includes(id))archive.push(id);localStorage.setItem("ag_archive",JSON.stringify(archive));toast("Game imehifadhiwa Archive");renderLibrary()}
+let libMode="favorites";
+function renderLibrary(){
+ document.getElementById("libraryCount").textContent=`${favorites.length+archive.length} saved`;
+ if(libMode==="codes"){libContent.innerHTML=`<div class="library-empty"><h3>Buy Code Access</h3><p>Weka code uliyopewa baada ya muamala kuthibitishwa.</p><div class="code-form"><input id="accessCode" placeholder="Mfano: AG-XXXX-XXXX"><button class="btn primary" onclick="redeemCode()">Unlock Download</button></div><div id="codeMsg" class="code-msg"></div></div>`;return}
+ const ids=libMode==="favorites"?favorites:archive;
+ if(!ids.length){libContent.innerHTML=`<div class="library-empty"><div style="font-size:38px">♡</div><h3>Library bado tupu</h3><p>${libMode==="favorites"?"Bonyeza ♡ kwenye game yoyote ili kuihifadhi.":"Save game yoyote kwenye Archive ili ionekane hapa."}</p></div>`;return}
+ libContent.innerHTML=`<div class="game-row">${ids.map(id=>games.find(g=>g.id===id)).filter(Boolean).map(g=>`<article class="game-card"><div class="cover"><img src="${g.cover}" alt="${g.name}"></div><div class="game-info"><h3>${g.name}</h3><div class="meta"><span>${g.size||"-"}</span><span class="price">${money(g.price)}</span></div><div class="game-actions"><button class="mini-btn buy" onclick="openGame(${g.id})">${g.price?"Buy / Access":"Download"}</button></div></div></article>`).join("")}</div>`;
+}
+function openGame(id){
+ const g=games.find(x=>x.id===id); if(!g)return;
+ const emuBlock = g.needsEmulator ? `<div class="emu-box">${g.emulatorImage?`<img src="${g.emulatorImage}" alt="Emulator">`:""}<p class="notice">Game hii inahitaji Emulator kucheza. ${g.emulatorLink?`<a href="${g.emulatorLink}" target="_blank" class="ad-link">Pakua Emulator ↗</a>`:"Link ya emulator itawekwa na Admin."}</p></div>` : "";
+ if(!g.price){modal.innerHTML=`<button class="close" onclick="closeModal()">×</button><span class="eyebrow">FREE GAME</span><h2>${g.name}</h2><p class="notice">Platform: ${platformLabel(g.platform)}</p>${emuBlock}<button class="btn primary" onclick="downloadGame(${g.id})">⬇ Download</button>`}
+ else{modal.innerHTML=`<button class="close" onclick="closeModal()">×</button><span class="eyebrow">PAYMENT</span><h2>Lipia ${g.name}</h2><p class="notice">Platform: ${platformLabel(g.platform)}. Kwa sasa hizi ni sehemu za kuweka taarifa. Namba halisi zitawekwa na Admin Dashboard.</p><div class="payment-grid"><div class="payment-box"><small>Mtandao</small><b>Vodacom / Tanzania Payments</b></div><div class="payment-box"><small>Namba ya kupokea</small><b>+255 XXX XXX XXX</b></div><div class="payment-box"><small>Jina la mpokeaji</small><b>Jina litawekwa Admin</b></div><div class="payment-box"><small>Kiasi</small><b>${money(g.price)}</b></div></div>${emuBlock}<div class="payment-form"><input id="payerName" placeholder="Jina la mlipaji"><input id="payerPhone" placeholder="Namba ya simu ya mlipaji"><div class="file-box">📷 Weka picha ya muamala <input id="receipt" type="file" accept="image/*"></div><textarea id="paymentNote" placeholder="Maelezo ya ziada (hiari)"></textarea><button class="btn primary" onclick="submitPayment(${g.id})">Tuma Muamala</button></div>`}
+ openModal();
+}
+function downloadGame(id){const g=games.find(x=>x.id===id);let s=agRead(AG_ADMIN_KEYS.stats,{visits:0,downloads:0,payments:0});s.downloads=(s.downloads||0)+1;agWrite(AG_ADMIN_KEYS.stats,s);if(g&&g.download){window.open(g.download,"_blank")}toast("Download imeanza");closeModal()}
+function submitPayment(id){const name=document.getElementById("payerName").value.trim(),phone=document.getElementById("payerPhone").value.trim(),file=document.getElementById("receipt").files[0];if(!name||!phone||!file){toast("Jaza jina, namba na picha ya muamala");return}localStorage.setItem("ag_pending_payment",JSON.stringify({gameId:id,name,phone,receipt:file.name,time:new Date().toISOString()}));let s=agRead(AG_ADMIN_KEYS.stats,{visits:0,downloads:0,payments:0});s.payments=(s.payments||0)+1;agWrite(AG_ADMIN_KEYS.stats,s);toast("Muamala umetumwa kwa ukaguzi");closeModal()}
+function redeemCode(){const code=document.getElementById("accessCode").value.trim();document.getElementById("codeMsg").textContent=code?`Code "${code}" imepokelewa. Mfumo wa kweli utaifungua baada ya kuthibitishwa.`:"Weka code kwanza."}
+function openModal(){modalBackdrop.classList.add("show")}
+function closeModal(){modalBackdrop.classList.remove("show")}
+modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop)closeModal()});
+document.getElementById("accountBtn").onclick=()=>{modal.innerHTML=`<button class="close" onclick="closeModal()">×</button><span class="eyebrow">YOUR ACCOUNT</span><h2>Akaunti</h2><p class="notice">Frontend hii iko tayari kwa mfumo wa account. Login/register halisi utaunganishwa na backend + Admin Dashboard kwenye hatua inayofuata.</p><div class="account-box"><input placeholder="Username"><input placeholder="Namba ya simu"><input placeholder="Password" type="password"><button class="btn primary" onclick="toast('Account system itaunganishwa na backend');closeModal()">Endelea</button></div>`;openModal()}
+document.getElementById("searchBtn").onclick=()=>{modal.innerHTML=`<button class="close" onclick="closeModal()">×</button><span class="eyebrow">SEARCH</span><h2>Tafuta game</h2><div class="code-form"><input id="searchInput" placeholder="Andika jina la game..."><button class="btn primary" onclick="doSearch()">Tafuta</button></div><div id="searchResults"></div>`;openModal()}
+function doSearch(){const q=document.getElementById("searchInput").value.toLowerCase();const r=games.filter(g=>g.name.toLowerCase().includes(q));document.getElementById("searchResults").innerHTML=r.map(g=>`<p>🎮 <b>${g.name}</b> — ${money(g.price)}</p>`).join("")||"<p class='notice'>Hakuna game iliyopatikana.</p>"}
+document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentCategory=b.dataset.category;renderGames()});
+document.querySelectorAll(".lib-tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".lib-tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");libMode=b.dataset.lib;renderLibrary()});
+
+/* ===== Hero trending slider — built from Admin's Trending selection ===== */
+let slides=[], slideIndex=0;
+function buildHeroSlides(){
+  const trendIds = agRead(AG_ADMIN_KEYS.trending, []);
+  let list = (trendIds && trendIds.length) ? trendIds.map(id=>games.find(g=>g.id===id)).filter(Boolean) : [];
+  if(!list.length) list = games.slice(0,6);
+  const stage=document.getElementById("heroSlider");
+  stage.innerHTML = list.map((g,i)=>`<div class="slide${i===0?" active":""}" data-index="${i}"><img src="${g.cover}" alt="${g.name}"><div class="slide-label"><span>#${String(i+1).padStart(2,"0")} TRENDING</span><b>${g.name}</b></div></div>`).join("")
+    + '<button class="slider-arrow prev" id="slidePrev">‹</button><button class="slider-arrow next" id="slideNext">›</button>';
+  slides=[...stage.querySelectorAll(".slide")];
+  const dots=document.getElementById("dots"); dots.innerHTML="";
+  slideIndex=0;
+  slides.forEach((_,i)=>{const d=document.createElement("button");d.className="dot"+(i===0?" active":"");d.onclick=()=>showSlide(i);dots.appendChild(d)});
+  const prevBtn=document.getElementById("slidePrev"), nextBtn=document.getElementById("slideNext");
+  if(prevBtn) prevBtn.onclick=()=>showSlide(slideIndex-1);
+  if(nextBtn) nextBtn.onclick=()=>showSlide(slideIndex+1);
+  let startX=0;
+  stage.addEventListener("touchstart",e=>startX=e.touches[0].clientX,{passive:true});
+  stage.addEventListener("touchend",e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)showSlide(slideIndex+(dx<0?1:-1))});
+}
+function showSlide(i){if(!slides.length)return;slideIndex=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle("active",n===slideIndex));const dots=document.getElementById("dots");[...dots.children].forEach((d,n)=>d.classList.toggle("active",n===slideIndex))}
+setInterval(()=>{if(slides.length)showSlide(slideIndex+1)},5500);
+
+const toastEl=document.createElement("div");toastEl.className="toast";document.body.appendChild(toastEl);function toast(t){toastEl.textContent=t;toastEl.classList.add("show");setTimeout(()=>toastEl.classList.remove("show"),2200)}
+
+/* ===== Page navigation (tab-based) — fixes bottom-nav buttons interfering with each other ===== */
+const AG_PAGES=["home","help","games","library","ads","social"];
+function showPage(p){
+  if(!AG_PAGES.includes(p))return;
+  AG_PAGES.forEach(id=>{const el=document.getElementById("page-"+id);if(el)el.classList.toggle("active",id===p)});
+  document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===p));
+  window.scrollTo({top:0,behavior:"instant"});
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  const id=a.getAttribute("href").slice(1);
+  if(AG_PAGES.includes(id)){
+    a.addEventListener("click",e=>{e.preventDefault();showPage(id)});
+  }
+});
+
+/* Apply admin-managed contacts/social settings */
+(function(){
+  const s=agRead(AG_ADMIN_KEYS.settings,{});
+  if(s.helpPhone){const x=document.getElementById("helpPhone");if(x)x.textContent=s.helpPhone}
+  if(s.helpPhone2){const x=document.getElementById("helpPhone2");if(x)x.textContent=s.helpPhone2}
+  const social=document.getElementById("socialLinks");
+  if(social){
+    const wa=s.whatsapp&&s.whatsapp!=="#"?s.whatsapp:"#", grp=s.whatsappGroup&&s.whatsappGroup!=="#"?s.whatsappGroup:"#", tt=s.tiktok&&s.tiktok!=="#"?s.tiktok:"#";
+    social.innerHTML=`<a href="${wa}" target="_blank" class="social">WhatsApp <span>↗</span></a><a href="${grp}" target="_blank" class="social">WhatsApp Group <span>↗</span></a><a href="${tt}" target="_blank" class="social">TikTok <span>↗</span></a>`;
+  }
+})();
+
+/* Render admin-managed ads if any exist */
+(function(){
+  const ads=agRead(AG_ADMIN_KEYS.ads,[]);
+  if(ads&&ads.length){
+    document.getElementById("adGrid").innerHTML=ads.map((a,i)=>`<article class="ad-card"><div class="ad-visual ${i%2?"ad-two":"ad-one"}">${a.image?`<img src="${a.image}" alt="${a.title||"Ad"}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`:"<span>AD</span>"}</div><div><small>Sponsored</small><h3>${a.title||""}</h3><p>${a.desc||""}</p>${a.link?`<a href="${a.link}" target="_blank" class="ad-link">Link ya tangazo ↗</a>`:""}</div></article>`).join("");
+  }
+})();
+
+renderGames();
+renderLibrary();
+buildHeroSlides();
+showPage("home");
+  </script>
+</body>
+</html>
